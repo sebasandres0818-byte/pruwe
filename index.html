@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExcelPensa | Aprende Excel con pensamiento computacional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- Fondo animado (se dibuja desde script.js) -->
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <a class="brand" href="#inicio" data-view="inicio"><span class="brand-fx">fx</span>ExcelPensa</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button class="nav-btn active" data-view="inicio">Inicio</button>
+    <button class="nav-btn" data-view="aprender">Aprendamos sobre Excel</button>
+    <button class="nav-btn" data-view="tutoriales">Tutoriales</button>
+    <button class="nav-btn" data-view="evaluacion">Evaluación final</button>
+  </nav>
+  <button id="theme-btn" class="theme-btn" aria-label="Cambiar entre modo claro y oscuro">Modo oscuro</button>
+</header>
+
+<main>
+<!-- ===================== SECCIÓN 1: INICIO ===================== -->
+<section id="inicio" class="view active">
+  <div class="hero">
+    <p class="hero-kicker">Proyecto educativo para 2do de Bachillerato</p>
+    <h1>Excel<span>Pensa</span></h1>
+    <h2>Diseño y publicación de un sitio web que permita el desarrollo del pensamiento computacional mediante el aprendizaje del manejo de Microsoft Excel</h2>
+    <p class="hero-text">Aquí vas a aprender Excel paso a paso: primero entiendes cómo está hecho, luego practicas con ejercicios que sí se corrigen y al final demuestras lo aprendido con una evaluación que te da tu propio certificado.</p>
+    <button class="btn primary big" data-view="aprender">Comenzar a aprender</button>
+  </div>
+  <div class="steps">
+    <article class="step reveal"><h3>Aprende</h3><p>Seis temas en tarjetas que se voltean: desde qué es una hoja de cálculo hasta cómo guardar tu trabajo.</p></article>
+    <article class="step reveal"><h3>Practica</h3><p>Tres tutoriales con ejercicios donde escribes la fórmula tú mismo: SUMA, SI y BUSCARV.</p></article>
+    <article class="step reveal"><h3>Demuestra</h3><p>Una evaluación de 10 preguntas y un certificado en PDF con tu nombre y tu nota.</p></article>
+  </div>
+</section>
+
+<!-- ===================== SECCIÓN 2: APRENDAMOS SOBRE EXCEL ===================== -->
+<section id="aprender" class="view">
+  <div class="view-head"><h2>Aprendamos sobre Excel</h2><p>Haz clic en una tarjeta para ver el tema completo. Vuelve a hacer clic para regresarla.</p></div>
+  <div class="cards">
+
+    <div class="flip" tabindex="0" role="button" aria-label="Tarjeta: ¿Qué es Excel?">
+      <div class="flip-inner">
+        <div class="face front"><div class="img-slot" data-img="0"></div><h3>¿Qué es Excel?</h3><p>La herramienta que usan millones de personas para ordenar datos y hacer cálculos.</p></div>
+        <div class="face back"><h3>¿Qué es Excel?</h3>
+          <p>Microsoft Excel es un programa para trabajar con datos organizados en tablas. Se usa para llevar cuentas, calcular notas, armar presupuestos, hacer inventarios o graficar resultados.</p>
+          <p>Su archivo se llama <b>libro</b> y cada libro tiene una o más <b>hojas de cálculo</b>: cuadrículas enormes formadas por filas y columnas donde escribes tus datos.</p>
+          <ul><li>Calcula automáticamente con fórmulas.</li><li>Si cambias un dato, el resultado se actualiza solo.</li><li>Permite ordenar, filtrar y graficar la información.</li><li>Guarda tu trabajo para volver a usarlo.</li></ul></div>
+      </div>
+    </div>
+
+    <div class="flip" tabindex="0" role="button" aria-label="Tarjeta: Partes de la pantalla de Excel">
+      <div class="flip-inner">
+        <div class="face front"><div class="img-slot" data-img="1"></div><h3>Partes de la pantalla de Excel</h3><p>Reconoce cada zona de la ventana para no perderte al trabajar.</p></div>
+        <div class="face back"><h3>Partes de la pantalla</h3>
+          <ul><li><b>Barra de título:</b> arriba del todo, muestra el nombre del archivo.</li>
+          <li><b>Cinta de opciones:</b> pestañas con los botones de cada herramienta.</li>
+          <li><b>Cuadro de nombres:</b> indica la celda activa, por ejemplo B3.</li>
+          <li><b>Barra de fórmulas:</b> muestra y permite editar lo que hay en la celda.</li>
+          <li><b>Columnas:</b> van en vertical y se nombran con letras (A, B, C...).</li>
+          <li><b>Filas:</b> van en horizontal y se numeran (1, 2, 3...).</li>
+          <li><b>Celda:</b> el cruce entre una columna y una fila.</li>
+          <li><b>Hojas:</b> las pestañas de abajo, una por cada hoja del libro.</li>
+          <li><b>Barra de estado:</b> abajo, con datos rápidos como la suma de lo seleccionado.</li></ul></div>
+      </div>
+    </div>
+
+    <div class="flip" tabindex="0" role="button" aria-label="Tarjeta: Tipos de datos">
+      <div class="flip-inner">
+        <div class="face front"><div class="img-slot" data-img="2"></div><h3>Tipos de datos</h3><p>No todo lo que escribes en una celda se trata igual.</p></div>
+        <div class="face back"><h3>Tipos de datos</h3>
+          <ul><li><b>Texto:</b> palabras o letras, como "Ana" o "Cuaderno". Se alinea a la izquierda.</li>
+          <li><b>Números:</b> cantidades con las que se puede calcular, como 25 o 3,50. Se alinean a la derecha.</li>
+          <li><b>Fechas:</b> por ejemplo 15/03/2026.</li>
+          <li><b>Horas:</b> por ejemplo 14:30.</li>
+          <li><b>Porcentajes:</b> un número seguido de %, como 80%.</li>
+          <li><b>Valores lógicos:</b> solo existen dos, VERDADERO y FALSO. Salen de comparaciones como 5&gt;3.</li></ul>
+          <p>Truco: si un número no te deja sumar, revisa que no esté guardado como texto.</p></div>
+      </div>
+    </div>
+
+    <div class="flip" tabindex="0" role="button" aria-label="Tarjeta: Operadores matemáticos">
+      <div class="flip-inner">
+        <div class="face front"><div class="img-slot" data-img="3"></div><h3>Operadores matemáticos</h3><p>Los símbolos que usas para que Excel sume, reste, multiplique y más.</p></div>
+        <div class="face back"><h3>Operadores matemáticos</h3>
+          <p>Para operar, escribe primero el signo <b>=</b> y luego la operación.</p>
+          <ul><li><b>Suma (+):</b> =8+2 da 10</li>
+          <li><b>Resta (-):</b> =8-2 da 6</li>
+          <li><b>Multiplicación (*):</b> =8*2 da 16</li>
+          <li><b>División (/):</b> =8/2 da 4</li>
+          <li><b>Porcentaje (%):</b> =200*10% da 20</li>
+          <li><b>Potencia (^):</b> =2^3 da 8</li></ul>
+          <p>También puedes usar celdas: si A1 vale 8 y B1 vale 2, escribir =A1*B1 da 16.</p></div>
+      </div>
+    </div>
+
+    <div class="flip" tabindex="0" role="button" aria-label="Tarjeta: Fórmulas básicas">
+      <div class="flip-inner">
+        <div class="face front"><div class="img-slot" data-img="4"></div><h3>Fórmulas básicas</h3><p>Cinco funciones que resuelven la mayoría de los cálculos del día a día.</p></div>
+        <div class="face back"><h3>Fórmulas básicas</h3>
+          <p>Una fórmula empieza con <b>=</b>, lleva el nombre de la función y, entre paréntesis, las celdas con las que trabaja. Si los datos están en B2 hasta B5, se escribe B2:B5.</p>
+          <ul><li><b>SUMA:</b> =SUMA(B2:B5) suma todo el rango. Con 4, 6, 10 y 2 da 22.</li>
+          <li><b>PROMEDIO:</b> =PROMEDIO(B2:B5) con 4, 6, 10 y 2 da 5,5.</li>
+          <li><b>MAX:</b> =MAX(B2:B5) devuelve el mayor: 10.</li>
+          <li><b>MIN:</b> =MIN(B2:B5) devuelve el menor: 2.</li>
+          <li><b>CONTAR:</b> =CONTAR(B2:B5) cuenta cuántas celdas tienen números: 4.</li></ul></div>
+      </div>
+    </div>
+
+    <div class="flip" tabindex="0" role="button" aria-label="Tarjeta: Guardar y salir">
+      <div class="flip-inner">
+        <div class="face front"><div class="img-slot" data-img="5"></div><h3>Guardar y salir</h3><p>Aprende a no perder tu trabajo y a cerrar Excel de forma correcta.</p></div>
+        <div class="face back"><h3>Guardar y salir</h3>
+          <ul><li><b>Guardar:</b> pestaña Archivo, opción Guardar, o el atajo Ctrl + G. Si el archivo ya tiene nombre, solo se actualiza.</li>
+          <li><b>Guardar como:</b> sirve para el primer guardado, para cambiar el nombre o para hacer una copia.</li>
+          <li><b>Ubicación:</b> elige la carpeta o el dispositivo donde quedará, como Documentos o una memoria USB.</li>
+          <li><b>Formato:</b> el normal es Libro de Excel (.xlsx). También puedes elegir PDF o CSV.</li>
+          <li><b>Cerrar Excel:</b> usa Archivo, Cerrar, o la X de la esquina. Si hay cambios sin guardar, Excel te preguntará qué hacer.</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECCIÓN 3: TUTORIALES ===================== -->
+<section id="tutoriales" class="view">
+  <div class="view-head"><h2>Tutoriales</h2><p>Mira el video, lee la explicación y resuelve el ejercicio. Escribe la fórmula tal como la escribirías en Excel.</p></div>
+  <div class="tutorials">
+
+    <article class="tuto reveal">
+      <div class="video-slot" data-video="0"></div>
+      <div class="tuto-body">
+        <h3>Tutorial 1: Fórmulas básicas</h3>
+        <p>Una fórmula siempre empieza con <b>=</b>. Para escribirla, haz clic en la celda donde quieres el resultado, escribe el signo igual y el nombre de la función.</p>
+        <p>Para seleccionar celdas, arrastra el cursor sobre ellas. Si están una al lado de otra se escriben como rango, por ejemplo B2:B5 (de B2 hasta B5).</p>
+        <p><b>SUMA</b> junta los valores: =SUMA(B2:B5). <b>PROMEDIO</b> los suma y divide entre la cantidad: =PROMEDIO(B2:B5).</p>
+        <div class="exercise" id="ex1">
+          <h4>Ejercicio</h4>
+          <p>Calcula el total de la columna Cantidad escribiendo una fórmula en la celda B6.</p>
+          <div class="sheet-wrap" data-sheet></div>
+          <div class="ex-actions"><button class="btn primary" data-check>Comprobar</button><button class="btn ghost" data-reset>Reiniciar</button></div>
+          <div class="fb" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="tuto reveal">
+      <div class="video-slot" data-video="1"></div>
+      <div class="tuto-body">
+        <h3>Tutorial 2: Función SI</h3>
+        <p>La función <b>SI</b> toma una decisión: revisa una condición y devuelve un resultado si se cumple y otro si no.</p>
+        <p>Su estructura es <code>=SI(condición; si_verdadero; si_falso)</code>. El texto va entre comillas.</p>
+        <p>Ejemplo: <code>=SI(A1&gt;10;"Grande";"Pequeño")</code>. Si A1 vale 12 muestra Grande; si vale 4, muestra Pequeño.</p>
+        <div class="exercise" id="ex2">
+          <h4>Ejercicio</h4>
+          <p>Se aprueba con 7 o más. En la celda C2 escribe la fórmula que muestre "Aprobado" o "Reprobado" según la nota de Ana.</p>
+          <div class="sheet-wrap" data-sheet></div>
+          <div class="ex-actions"><button class="btn primary" data-check>Comprobar</button><button class="btn ghost" data-reset>Reiniciar</button></div>
+          <div class="fb" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="tuto reveal">
+      <div class="video-slot" data-video="2"></div>
+      <div class="tuto-body">
+        <h3>Tutorial 3: Función BUSCARV</h3>
+        <p><b>BUSCARV</b> busca un valor en la primera columna de una tabla y te devuelve un dato de la misma fila. Es como buscar un nombre en una agenda y leer su teléfono.</p>
+        <p>Estructura: <code>=BUSCARV(valor_buscado; tabla; número_de_columna; FALSO)</code>. El FALSO final pide una coincidencia exacta.</p>
+        <p>Ejemplo: en una tabla de A2:C5, <code>=BUSCARV("A102";A2:C5;2;FALSO)</code> devuelve lo que haya en la columna 2 de la fila del código A102.</p>
+        <div class="exercise" id="ex3">
+          <h4>Ejercicio</h4>
+          <p>En B8 escribe la fórmula que encuentre el precio del código que está en B7, usando la tabla A2:C5.</p>
+          <div class="sheet-wrap" data-sheet></div>
+          <div class="ex-actions"><button class="btn primary" data-check>Comprobar</button><button class="btn ghost" data-reset>Reiniciar</button></div>
+          <div class="fb" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===================== SECCIÓN 4: EVALUACIÓN FINAL ===================== -->
+<section id="evaluacion" class="view">
+  <div class="view-head"><h2>Evaluación final</h2><p>Diez preguntas sobre todo lo que viste. Cada respuesta correcta vale un punto.</p></div>
+  <div class="panel">
+
+    <!-- Paso 1: datos -->
+    <form id="data-form" class="stage active" novalidate>
+      <h3>Antes de empezar, dinos quién eres</h3>
+      <label>Nombre<input id="f-nombre" type="text" autocomplete="given-name" required></label>
+      <label>Apellido<input id="f-apellido" type="text" autocomplete="family-name" required></label>
+      <label>Correo electrónico<input id="f-correo" type="email" autocomplete="email" required></label>
+      <p class="form-error" id="form-error" role="alert"></p>
+      <button type="submit" class="btn primary">Comenzar cuestionario</button>
+    </form>
+
+    <!-- Paso 2: cuestionario -->
+    <div id="quiz" class="stage">
+      <div class="progress-row"><span id="q-count">Pregunta 1 de 10</span><div class="bar"><div id="q-bar"></div></div></div>
+      <h3 id="q-text"></h3>
+      <div id="q-options" class="options"></div>
+      <div class="quiz-nav"><button class="btn ghost" id="q-prev">Anterior</button><button class="btn primary" id="q-next">Siguiente</button></div>
+    </div>
+
+    <!-- Paso 3: resultados y certificado -->
+    <div id="result" class="stage">
+      <h3 id="r-title"></h3>
+      <div class="score-ring"><strong id="r-score">0</strong><span>sobre 10</span></div>
+      <div class="stats">
+        <div><b id="r-ok">0</b><span>Correctas</span></div>
+        <div><b id="r-bad">0</b><span>Incorrectas</span></div>
+        <div><b id="r-pct">0%</b><span>Rendimiento</span></div>
+      </div>
+      <p id="r-msg" class="r-msg"></p>
+
+      <div id="cert" class="cert">
+        <div class="cert-inner">
+          <p class="cert-brand">ExcelPensa</p>
+          <h4>CERTIFICADO DE FINALIZACIÓN</h4>
+          <p>Se otorga a</p>
+          <p class="cert-name" id="c-name"></p>
+          <p>por completar el curso educativo de ExcelPensa sobre el manejo de Microsoft Excel y el desarrollo del pensamiento computacional.</p>
+          <p class="cert-line">Calificación obtenida: <b id="c-score"></b> sobre 10</p>
+          <p class="cert-line">Fecha de realización: <b id="c-date"></b></p>
+          <div class="cert-sign"><span>Firma del docente</span><span>Institución educativa</span></div>
+        </div>
+      </div>
+
+      <div class="ex-actions center">
+        <button class="btn primary" id="btn-pdf">Descargar certificado (PDF)</button>
+        <button class="btn" id="btn-mail">Enviar al correo</button>
+        <button class="btn ghost" id="btn-retry">Repetir evaluación</button>
+      </div>
+      <div class="fb" id="mail-fb" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">ExcelPensa &middot; Proyecto educativo para 2do de Bachillerato</footer>
+
+<!-- Librerías externas: jsPDF (genera el PDF) y EmailJS (envía el correo) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
